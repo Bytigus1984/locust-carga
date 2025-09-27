@@ -1,0 +1,91 @@
+{
+    "transmissionDate": "2025-09-03 13:01:25 -03:00",
+    "messageVersion": "1.0",
+    "terminalDevice": {
+        "terminalId": "75",
+        "serialNumber": "JCB800797412",
+        "deviceName": "NEWLAND_SP630PRO",
+        "appVersion": "0.1",
+        "firmwareVersion": "8.4.0.0_20240325",
+        "factoryName": "Newland",
+        "pinCapability": "1",
+        "pointOfServiceData": "00",
+        "pointOfServiceDataAdditional": {
+            "terminalType": 1,
+            "terminalEntryCapability": 10,
+            "terminalLocationIndicator": 0,
+            "cardHolderPresenceIndicator": 0,
+            "cardPresenceIndicator": 0,
+            "cardCaptureCapacityIndicator": 1,
+            "transactionSecurityIndicator": 0,
+            "terminalTypeDevice": 5,
+            "partialApprovalIndicator": 0
+        },
+        "connection": {
+            "type": "wifi",
+            "ssid": "Qa teste"
+        }
+    },
+    "transactionType": 1,
+    "payment": {
+        "amount": 999.0,
+        "currencyCode": "986",
+        "paymentType": 1,
+        "paymentMethod": 1,
+        "installmentsNumber": 1,
+        "nsuTerminal": "00013020250902110025"
+    },
+    "card": {
+        "bin": "506723000",
+        "maskedCardNumber": "5067123443219011",
+        "productId": 6,
+        "brandId": 3,
+        "cardHolder": {
+            "name": "PVTE_C01                  "
+        },
+        "paymentEntryMode": 5,
+        "track2": {
+            "encryptedTrack": "H037C1A99098956C3DA88B75B954C7B1DC4E69E551A674E157C6052D766C08A2D1D0",
+            "ksnTrack": "FFFFF000020000000241"
+        },
+        "pan": {
+            "encryptedPan": "H01624CE753A240C38A0",
+            "ksnPan": "FFFFF000020000000240"
+        },
+        "expirationDate": "2912",
+        "cvm": "420300",
+        "pin": {
+            "encryptedPin": "EBD71A3AF6A260D5",
+            "ksnPin": "FFFFF0000100000000CE"
+        },
+        "emv": {
+            "aid": "A0000004941010",
+            "tagsEmv": "9F02060000000200009F03060000000000009F1A0200769505220004E0005F2A0209869A032509029C01009F37046602D2779F3303E0D0C89F350122820258008407A00000049410109F360200019F10200FA501A030F8000000000000000000000F0000000000000000000000000000009F2608A0A7679964D8FA529F2701809F0607A00000049410109F090200019F0702AB009F1E0830303739373431329F3403420300",
+            "cardSequenceNumber": "00",
+            "applicationLabel": "CREDITO         ",
+            "applicationExpDate": "291231"
+        }
+    },
+    "merchant": {
+        "merchantId": "d759d65f-27e4-454a-a37e-4a6fe0a2af0b",
+        "merchantIdentifier": "1",
+        "legalName": "Fitbank Pagamentos Eletronicos S.A",
+        "commercialName": "Fitbank",
+        "address": "Av.Cidade Jardim - 400",
+        "zipCode": "01454901",
+        "document": "13203354000185",
+        "mcc": "5411",
+        "countryCode": "076",
+        "cityCode": "3550308",
+        "city": "SAO PAULO",
+        "state": "SP"
+    },
+    "paymentFacilitator": {
+        "paymentFacilitatorId": "a3d5b2f4-ef87-4c8e-a751-9c7f54c1a8d7",
+        "paymentFacilitatorTypeId": 1,
+        "paymentFacilitatorIdentifier": "37453643",
+        "legalName": "Fitbank",
+        "softDescriptor": "FitBank",
+        "document": "13203354000185"
+    }
+}

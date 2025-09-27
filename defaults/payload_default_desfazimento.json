@@ -1,0 +1,75 @@
+{
+    "TransactionType": 1,
+    "BrandId": 3,
+    "ProductId": 6,
+    "transmissionDate": "2025-09-03 13:01:25 -03:00",
+    "TerminalId": "75",
+    "NsuTerminal": "00013020250902110025",
+    "ReversalReason": 6,
+    "Card": {
+        "Track1": null,
+        "track2": {
+            "encryptedTrack": "H037C1A99098956C3DA88B75B954C7B1DC4E69E551A674E157C6052D766C08A2D1D0",
+            "ksnTrack": "FFFFF000020000000241"
+        },
+        "pan": {
+            "encryptedPan": "H01624CE753A240C38A0",
+            "ksnPan": "FFFFF000020000000240"
+        },
+        "Cvv": null,
+        "PinBlock": {
+            "encryptedPin": "EBD71A3AF6A260D5",
+            "ksnPin": "FFFFF0000100000000CE"
+        },
+        "ExpirationDate": "2912"
+    },
+    "TerminalDevice": {
+        "TerminalId": "75",
+        "PinCapability": "1",
+        "PointOfServiceData": "00",
+        "AdditionalPointOfServiceData": null,
+        "PointOfServiceDataAdditional": {
+            "terminalType": 1,
+            "terminalEntryCapability": 10,
+            "terminalLocationIndicator": 0,
+            "cardHolderPresenceIndicator": 0,
+            "cardPresenceIndicator": 0,
+            "cardCaptureCapacityIndicator": 1,
+            "transactionSecurityIndicator": 0,
+            "terminalTypeDevice": 5,
+            "partialApprovalIndicator": 0
+        }
+    },
+    "transactionOriginal": {
+        "transactionId": "",
+        "transmissionDate": "2025-09-03 13:01:25 -03:00",
+        "paymentType": 1,
+        "merchantId": "d759d65f-27e4-454a-a37e-4a6fe0a2af0b",
+        "nsuTerminal": "00013020250902110025",
+        "amount": 999.0,
+        "authorizationCode": "",
+        "responseCode": "00"
+    },
+    "merchant": {
+        "merchantId": "d759d65f-27e4-454a-a37e-4a6fe0a2af0b",
+        "merchantIdentifier": "1",
+        "legalName": "Fitbank Pagamentos Eletronicos S.A",
+        "commercialName": "Fitbank",
+        "address": "Av.Cidade Jardim - 400",
+        "zipCode": "01454901",
+        "document": "13203354000185",
+        "mcc": "5411",
+        "countryCode": "076",
+        "cityCode": "3550308",
+        "city": "SAO PAULO",
+        "state": "SP"
+    },
+    "paymentFacilitator": {
+        "paymentFacilitatorId": "a3d5b2f4-ef87-4c8e-a751-9c7f54c1a8d7",
+        "paymentFacilitatorTypeId": 1,
+        "paymentFacilitatorIdentifier": "37453643",
+        "legalName": "Fitbank",
+        "softDescriptor": "FitBank",
+        "document": "13203354000185"
+    }
+}

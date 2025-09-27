@@ -1,0 +1,10 @@
+# Teste de carga com Locust
+locust==2.31.8
+requests==2.32.5
+
+# Utilitários
+python-dotenv==1.1.1
+
+# Desenvolvimento (opcional)
+black==25.9.0
+flake8==7.3.0

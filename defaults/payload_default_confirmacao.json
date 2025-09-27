@@ -1,0 +1,40 @@
+{
+    "transmissionDate": "2025-09-03 13:01:25 -03:00",
+    "terminalTransactionId": "d60fbdea-e0be-4c5b-af31-de90a6d023b2",
+    "brandId": 3,
+    "productId": 6,
+    "terminalId": "75",
+    "nsuTerminal": "00001720250702094349",
+    "transactionOriginal": {
+        "transactionId": "019910c8-839d-7c1d-965f-c8109a0a9f98",
+        "transmissionDate": "2025-09-03 13:01:25 -03:00",
+        "paymentType": 1,
+        "merchantId": "d759d65f-27e4-454a-a37e-4a6fe0a2af0b",
+        "nsuTerminal": "00013020250902110025",
+        "amount": 999.0,
+        "authorizationCode": "364988",
+        "responseCode": "00"
+    },
+    "merchant": {
+        "merchantId": "d759d65f-27e4-454a-a37e-4a6fe0a2af0b",
+        "merchantIdentifier": "1",
+        "legalName": "Fitbank Pagamentos Eletronicos S.A",
+        "commercialName": "Fitbank",
+        "address": "Av.Cidade Jardim - 400",
+        "zipCode": "01454901",
+        "document": "13203354000185",
+        "mcc": "5411",
+        "countryCode": "076",
+        "cityCode": "3550308",
+        "city": "SAO PAULO",
+        "state": "SP"
+    },
+    "paymentFacilitator": {
+        "paymentFacilitatorId": "a3d5b2f4-ef87-4c8e-a751-9c7f54c1a8d7",
+        "paymentFacilitatorTypeId": 1,
+        "paymentFacilitatorIdentifier": "37453643",
+        "legalName": "Fitbank",
+        "softDescriptor": "FitBank",
+        "document": "13203354000185"
+    }
+}
