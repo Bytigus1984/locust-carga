@@ -1,5 +1,5 @@
 {
-    "transmissionDate": "2025-09-03 13:01:25 -03:00",
+    "transmissionDate": "2025-09-29 10:39:47 -03:00",
     "messageVersion": "1.0",
     "terminalDevice": {
         "terminalId": "75",
@@ -28,12 +28,12 @@
     },
     "transactionType": 1,
     "payment": {
-        "amount": 999.0,
+        "amount": 83050.16,
         "currencyCode": "986",
         "paymentType": 1,
         "paymentMethod": 1,
         "installmentsNumber": 1,
-        "nsuTerminal": "00013020250902110025"
+        "nsuTerminal": "20074020250929103947"
     },
     "card": {
         "bin": "506723000",
@@ -41,7 +41,7 @@
         "productId": 6,
         "brandId": 3,
         "cardHolder": {
-            "name": "PVTE_C01                  "
+            "name": "qa automaçãoQTROD"
         },
         "paymentEntryMode": 5,
         "track2": {

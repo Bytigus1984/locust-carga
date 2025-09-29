@@ -10,7 +10,7 @@ API_CONFIG = {
         "cancelamento": "/capture-terminal/api/v1/transactions/cancel",
         "desfazimento": "/capture-terminal/api/v1/transactions/reversal"
     },
-    "timeout": 60,
+    "timeout": 15,
     "headers": {"Content-Type": "application/json"}
 }
 

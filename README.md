@@ -73,26 +73,11 @@ py -m locust --headless -u 20 -r 2 -t 5m --host=https://k8s-hml.acquirer.fitbank
 
 ## 📊 Cenários de Teste
 
-O projeto oferece **3 classes de usuário separadas** para controle individual:
-
-| Cenário | Classe | Descrição |
-|---------|--------|----------|
-| **Transação + Confirmação** | `TransacaoConfirmacaoUser` | Fluxo básico: Transação → Confirmação |
-| **Transação + Desfazimento** | `TransacaoDesfazimentoUser` | Fluxo de desfazimento: Transação → Desfazimento |
-| **Transação + Confirmação + Cancelamento** | `TransacaoConfirmacaoCancelamentoUser` | Fluxo completo: Transação → Confirmação → Cancelamento |
-
-### 🎛️ Seletor de Cenários
-
-Use o comando com `--class-picker` para escolher quais cenários executar:
-
-```powershell
-py -m locust --class-picker --web-port 8090
-```
-
-Na interface web você pode:
-- ✅ Marcar/desmarcar cenários específicos
-- ⚙️ Distribuir usuários entre cenários selecionados
-- 📊 Ver estatísticas separadas por cenário
+| Cenário | Peso | Descrição |
+|---------|------|----------|
+| **Transação Completa** | 3 | Transação → Confirmação |
+| **Cancelamento** | 2 | Transação → Confirmação → Cancelamento |
+| **Desfazimento** | 1 | Transação → Desfazimento |
 
 ## 🎯 Métricas Monitoradas
 

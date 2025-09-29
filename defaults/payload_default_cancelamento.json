@@ -6,7 +6,7 @@
     "transmissionDate": "2025-09-03 13:01:25 -03:00",
     "TerminalId": "75",
     "NsuTerminal": "00013020250902110025",
-    "ReversalReason": 0,
+    "ReversalReason": 10,
     "Card": {
         "Track1": null,
         "track2": {
