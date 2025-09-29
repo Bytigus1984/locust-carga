@@ -63,7 +63,6 @@ def run_headless_test(config_file="config_scenarios.json"):
     
     # Extrair configurações
     test_config = config.get("test_config", {})
-    host = test_config.get("host", "http://localhost")
     spawn_rate = test_config.get("spawn_rate", 1)
     run_time = test_config.get("run_time", "30s")  # Tempo curto para execução única
     
@@ -76,7 +75,7 @@ def run_headless_test(config_file="config_scenarios.json"):
         return False
     
     # Mostrar configuração
-    print(f"🎯 Host: {host}")
+    print(f"🎯 Host: Configurado automaticamente no locustfile.py")
     print(f"👥 Total de usuários: {total_users}")
     print(f"⚡ Taxa de spawn: {spawn_rate} usuários/segundo")
     print(f"⏱️  Tempo de execução: {run_time}")
@@ -107,7 +106,6 @@ def run_headless_test(config_file="config_scenarios.json"):
         "--users", str(total_users),
         "--spawn-rate", str(spawn_rate),
         "--run-time", run_time,
-        "--host", host,
         "--html", report_file,
         "--csv", csv_file,
         "--loglevel", "INFO"
@@ -154,7 +152,7 @@ EXEMPLOS:
 
 CONFIGURAÇÃO:
     Edite o arquivo config_scenarios.json para:
-    - Definir host da API
+    - Host configurado automaticamente no config.py
     - Configurar número de usuários por cenário
     - Habilitar/desabilitar cenários
     - Ajustar tempo de execução

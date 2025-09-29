@@ -1,6 +1,5 @@
 {
   "test_config": {
-    "host": "https://k8s-hml.acquirer.fitbank.com.br",
     "total_users": 3,
     "spawn_rate": 1,
     "run_time": "60s"

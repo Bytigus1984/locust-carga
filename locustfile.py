@@ -6,6 +6,7 @@ from datetime import datetime
 from utils.json_handler import JsonHandler
 from utils.generators import generate_transmission_date, generate_nsu_terminal, generate_cardholder_name, generate_amount
 from utils.logger import ExecutionLogger
+from config import API_CONFIG
 import random
 
 # Carregar configurações de cenários se disponível
@@ -38,6 +39,7 @@ logging.basicConfig(
 
 class BaseFinancialUser(HttpUser):
     """Classe base para todos os cenários financeiros"""
+    host = API_CONFIG["base_url"]  # Host fixo do config.py
     wait_time = between(1, 3)  # Espera entre 1-3 segundos entre requisições
     abstract = True  # Não inclui esta classe nos testes
     
@@ -128,13 +130,6 @@ class BaseFinancialUser(HttpUser):
 
 class Transacao(BaseFinancialUser):
     """Cenário 1: Transação + Confirmação"""
-    
-    # Configurar fixed_count baseado no config
-    transacao_config = _scenarios_config.get("transacao", {})
-    if transacao_config.get("enabled", True):
-        fixed_count = transacao_config.get("users", 1)
-    else:
-        fixed_count = 0
     
     @task
     def test_transacao_confirmacao(self):
@@ -235,13 +230,6 @@ class Transacao(BaseFinancialUser):
 class Desfazimento(BaseFinancialUser):
     """Cenário 2: Transação + Desfazimento"""
     
-    # Configurar fixed_count baseado no config
-    desfaz_config = _scenarios_config.get("desfazimento", {})
-    if desfaz_config.get("enabled", True):
-        fixed_count = desfaz_config.get("users", 1)
-    else:
-        fixed_count = 0
-    
     @task
     def test_transacao_desfazimento(self):
         """Fluxo: transação + desfazimento"""
@@ -335,13 +323,6 @@ class Desfazimento(BaseFinancialUser):
 
 class Cancelamento(BaseFinancialUser):
     """Cenário 3: Transação + Confirmação + Cancelamento"""
-    
-    # Configurar fixed_count baseado no config
-    cancel_config = _scenarios_config.get("cancelamento", {})
-    if cancel_config.get("enabled", True):
-        fixed_count = cancel_config.get("users", 1)
-    else:
-        fixed_count = 0
     
     @task
     def test_transacao_confirmacao_cancelamento(self):

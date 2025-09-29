@@ -2,6 +2,30 @@
 
 Sistema completo de testes de carga para APIs de transações financeiras com **3 cenários independentes**: Transação, Desfazimento e Cancelamento.
 
+## ⚡ Comandos Rápidos
+
+### 🖥️ **Interface Web com Seletor de Cenários**
+```powershell
+py -m locust --class-picker
+# Acesse: http://localhost:8089
+```
+
+### 🤖 **Execução Automática (Headless)**
+```powershell
+py run_headless.py
+# Logs salvos em: logs/execucoes_YYYYMMDD.log
+```
+
+### ⚡ **Teste Rápido Individual**
+```powershell
+# Apenas 1 cenário por 30 segundos
+py -m locust --headless -u 1 -r 1 -t 30s Transacao
+py -m locust --headless -u 1 -r 1 -t 30s Desfazimento  
+py -m locust --headless -u 1 -r 1 -t 30s Cancelamento
+```
+
+---
+
 ## ✨ Principais Funcionalidades
 
 - 🎯 **3 Cenários Separados**: Transação, Desfazimento, Cancelamento
@@ -12,18 +36,17 @@ Sistema completo de testes de carga para APIs de transações financeiras com **
 - 🖥️ **Interface Web + Headless**: Duas formas de execução
 - 📈 **Relatórios HTML**: Métricas detalhadas de performance
 
-## 🏗️ Estrutura do Projeto (Limpa e Otimizada)
+## 🏗️ Estrutura do Projeto
 
 ```
 carga/
 ├── 📋 locustfile.py              # Cenários principais (3 classes independentes)
 ├── 🤖 run_headless.py            # Execução automática via JSON config
 ├── ⚙️ config_scenarios.json      # Configuração dinâmica dos cenários
-├── 🔧 config.py                  # Configurações mínimas (5 linhas)
-├── 📦 requirements.txt           # Apenas 2 dependências essenciais
+├── 🔧 config.py                  # Configurações do sistema
+├── 📦 requirements.txt           # Dependências do projeto
 ├── 📚 README.md                  # Esta documentação
-├── 🚀 iniciar.bat               # Script facilitador Windows
-├── 💡 exemplos.py               # Guia prático de uso
+├──  exemplos.py               # Guia prático de uso
 ├── utils/                       # Utilitários essenciais
 │   ├── 📝 logger.py            # Sistema de log diário funcional
 │   ├── 🔄 json_handler.py      # Manipulação inteligente de JSONs
@@ -39,13 +62,6 @@ carga/
 └── reports/                     # 📊 Relatórios HTML + CSV do Locust
 ```
 
-### 🧹 **Projeto Otimizado** (v2.0):
-- ✅ **230+ linhas** de código desnecessário removidas
-- ✅ **4 dependências** desnecessárias eliminadas  
-- ✅ **3 arquivos** redundantes removidos
-- ✅ **100% funcionalidade** preservada
-- ✅ **Mais fácil** de manter e entender
-
 ## 🚀 Guia de Uso
 
 ### 1. 📦 Instalação
@@ -55,16 +71,15 @@ carga/
 git clone https://github.com/Bytigus1984/locust-carga.git
 cd locust-carga
 
-# Instalar apenas 2 dependências essenciais
+# Instalar dependências
 py -m pip install -r requirements.txt
 ```
 
-**📋 Requirements Otimizados:**
+**📋 Requirements:**
 ```txt
 locust==2.31.8          # Framework de teste de carga
 requests==2.32.5        # Cliente HTTP para APIs
 ```
-*🎯 Projeto limpo: Antes 6 dependências → Agora apenas 2 essenciais*
 
 ### 2. ⚙️ Configuração
 
@@ -73,7 +88,6 @@ Edite o arquivo `config_scenarios.json` para ajustar os cenários:
 ```json
 {
   "test_config": {
-    "host": "https://k8s-hml.acquirer.fitbank.com.br",
     "total_users": 3,
     "spawn_rate": 1,
     "run_time": "60s"
@@ -88,14 +102,29 @@ Edite o arquivo `config_scenarios.json` para ajustar os cenários:
 
 ### 3. 🎮 Execução
 
-#### 🖥️ **Interface Web** (Recomendado)
+#### 🖥️ **Interface Web Interativa** (Recomendado)
 ```powershell
-# Iniciar interface web
-py -m locust --host https://k8s-hml.acquirer.fitbank.com.br
-
-# Acessar: http://localhost:8089
-# Escolher cenários individuais na interface
+# Iniciar interface web com seletor de classes
+py -m locust --class-picker
 ```
+
+**🎯 Como usar a interface:**
+1. **Abrir navegador**: Acesse http://localhost:8089
+2. **Configurar teste**:
+   - **Number of users**: Total de usuários simultâneos (ex: 3)
+   - **Spawn rate**: Usuários por segundo (ex: 1)
+   - **Host**: Configurado automaticamente (https://k8s-hml.acquirer.fitbank.com.br)
+3. **Escolher cenários**: Marque as classes desejadas:
+   - ☑️ `Transacao` - Para testes de transação + confirmação
+   - ☑️ `Desfazimento` - Para testes de transação + desfazimento  
+   - ☑️ `Cancelamento` - Para testes de transação + confirmação + cancelamento
+4. **Iniciar teste**: Clique em "Start swarming"
+5. **Monitorar**: Veja métricas em tempo real e pare quando necessário
+
+**💡 Exemplos de configuração:**
+- **Teste simples**: 3 users, 1 spawn rate, todas as classes
+- **Teste individual**: 1 user, 1 spawn rate, apenas 1 classe
+- **Teste de carga**: 10 users, 2 spawn rate, classes selecionadas
 
 #### 🤖 **Modo Headless** (Automático)
 ```powershell
@@ -108,16 +137,16 @@ py run_headless.py
 #### ⚡ **Comandos Manuais**
 ```powershell
 # Teste individual - Apenas Transação
-py -m locust --headless -u 1 -r 1 -t 30s --host https://k8s-hml.acquirer.fitbank.com.br Transacao
+py -m locust --headless -u 1 -r 1 -t 30s Transacao
 
 # Teste individual - Apenas Desfazimento  
-py -m locust --headless -u 1 -r 1 -t 30s --host https://k8s-hml.acquirer.fitbank.com.br Desfazimento
+py -m locust --headless -u 1 -r 1 -t 30s Desfazimento
 
 # Teste individual - Apenas Cancelamento
-py -m locust --headless -u 1 -r 1 -t 30s --host https://k8s-hml.acquirer.fitbank.com.br Cancelamento
+py -m locust --headless -u 1 -r 1 -t 30s Cancelamento
 
 # Todos os cenários juntos
-py -m locust --headless -u 3 -r 1 -t 60s --host https://k8s-hml.acquirer.fitbank.com.br Transacao Desfazimento Cancelamento
+py -m locust --headless -u 3 -r 1 -t 60s Transacao Desfazimento Cancelamento
 ```
 
 ## 📊 Cenários Disponíveis
@@ -177,16 +206,13 @@ responses/                      # 📥 7 responses
 
 ```powershell
 # Teste de stress - 50 usuários simultâneos
-py -m locust --headless -u 50 -r 5 -t 10m --host https://k8s-hml.acquirer.fitbank.com.br
+py -m locust --headless -u 50 -r 5 -t 10m
 
 # Teste de carga prolongado - 2 horas
-py -m locust --headless -u 20 -r 2 -t 2h --host https://k8s-hml.acquirer.fitbank.com.br
+py -m locust --headless -u 20 -r 2 -t 2h
 
 # Teste com relatórios detalhados
-py -m locust --headless -u 10 -r 2 -t 5m \
-  --host https://k8s-hml.acquirer.fitbank.com.br \
-  --html reports/teste_performance.html \
-  --csv reports/dados_csv
+py -m locust --headless -u 10 -r 2 -t 5m --html reports/teste_performance.html --csv reports/dados_csv
 ```
 
 ### 🔧 **Personalização**
@@ -212,7 +238,6 @@ API_CONFIG = {
 
 **Templates customizados (defaults/):**
 - Edite os JSONs base para alterar dados padrão
-- Sistema usa `productId: 6` e `brandId: 3` (funcionais)
 
 ## � Interpretando Resultados
 
@@ -262,7 +287,7 @@ py -m pip install -r requirements.txt
 
 ### ❌ **APIs não respondem**
 ```powershell
-# Testar conectividade
+# Testar conectividade (host configurado automaticamente)
 curl https://k8s-hml.acquirer.fitbank.com.br/capture-terminal/api/v1/transactions/
 ```
 
@@ -286,27 +311,6 @@ curl https://k8s-hml.acquirer.fitbank.com.br/capture-terminal/api/v1/transaction
 3. Monitorar logs funcionais
 4. Analisar tempos de resposta
 5. Identificar gargalos
-
-## 🧹 **Histórico de Otimizações**
-
-### 🎯 **Limpeza v2.0** (Setembro 2024)
-- ✅ **230+ linhas removidas**: Código desnecessário eliminado
-- ✅ **4 dependências removidas**: De 6 para 2 packages essenciais
-- ✅ **3 arquivos deletados**: `run_test.py`, `utils/api_caller.py`, `.env.example`
-- ✅ **config.py simplificado**: De 40+ linhas para 5 linhas
-- ✅ **Sistema de logs diários**: Substitui relatórios HTML não funcionais
-- ✅ **Documentação atualizada**: README reflete estrutura limpa
-
-### 📊 **Antes vs Depois**
-| Aspecto | v1.0 (Original) | v2.0 (Limpa) | Melhoria |
-|---------|----------------|---------------|----------|
-| **Arquivos Python** | 8 arquivos | 5 arquivos | -37% |
-| **Linhas de código** | 400+ linhas | 170 linhas | -57% |
-| **Dependencies** | 6 packages | 2 packages | -66% |
-| **Complexidade** | Alta | Mínima | ⬇️⬇️⬇️ |
-| **Manutenibilidade** | Difícil | Fácil | ⬆️⬆️⬆️ |
-
-*🎯 Resultado: Projeto mais limpo, rápido e fácil de entender*
 
 ---
 
