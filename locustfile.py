@@ -5,8 +5,8 @@ import os
 from datetime import datetime
 from utils.json_handler import JsonHandler
 from utils.generators import generate_transmission_date, generate_nsu_terminal, generate_cardholder_name, generate_amount
+from utils.logger import ExecutionLogger
 import random
-import time
 
 # Carregar configurações de cenários se disponível
 def load_scenario_config():
@@ -22,6 +22,9 @@ def load_scenario_config():
 
 # Carregar configurações uma vez no início
 _scenarios_config = load_scenario_config()
+
+# Logger de execuções
+execution_logger = ExecutionLogger()
 
 # Configuração de logging
 logging.basicConfig(
@@ -46,6 +49,10 @@ class BaseFinancialUser(HttpUser):
         self.timestamp = datetime.now().strftime("%Y%m%d%H%M%S")
         self.user_id = f"user_{random.randint(1000, 9999)}"
         self.task_executed = False  # Flag para controlar execução única
+        self.scenario_name = self.__class__.__name__
+        self.operations_count = 0
+        self.success_count = 0
+        self.error_count = 0
         
         # Garantir que as pastas existam
         os.makedirs("gerados", exist_ok=True)
@@ -98,6 +105,26 @@ class BaseFinancialUser(HttpUser):
         except Exception as e:
             logging.error(f"❌ Erro ao salvar resposta: {e}")
             return None
+    
+    def _log_operation_start(self, operation):
+        """Registra início de uma operação"""
+        execution_logger.log_operation(self.user_id, self.scenario_name, operation, "INICIANDO")
+        
+    def _log_operation_success(self, operation, transaction_id=None, response_time=None):
+        """Registra sucesso de uma operação"""
+        execution_logger.log_operation(self.user_id, self.scenario_name, operation, "SUCESSO", transaction_id, response_time)
+        self.success_count += 1
+        self.operations_count += 1
+        
+    def _log_operation_error(self, operation, error_msg=None):
+        """Registra erro de uma operação"""
+        execution_logger.log_operation(self.user_id, self.scenario_name, operation, "ERRO", error_msg)
+        self.error_count += 1
+        self.operations_count += 1
+        
+    def _log_scenario_complete(self):
+        """Registra conclusão do cenário"""
+        execution_logger.log_scenario_summary(self.user_id, self.scenario_name, self.operations_count, self.success_count, self.error_count)
 
 class Transacao(BaseFinancialUser):
     """Cenário 1: Transação + Confirmação"""
@@ -119,6 +146,7 @@ class Transacao(BaseFinancialUser):
         
         self.task_executed = True
         logging.info(f"[Transação] Iniciando execução única para {self.user_id}")
+        execution_logger.log_execution_start(self.user_id, "Transação")
         
         try:
             # Carregar e preparar payload de transação
@@ -128,6 +156,7 @@ class Transacao(BaseFinancialUser):
             
             # Salvar payload da transação
             self._save_payload(payload_alterado, "transacao", "request")
+            self._log_operation_start("TRANSACAO")
             
             # Fazer transação
             with self.client.post(
@@ -148,6 +177,7 @@ class Transacao(BaseFinancialUser):
                 if response.status_code == 200:
                     if response_data.get("statusCode") == 200:
                         transaction_id = response_data["data"]["transactionId"]
+                        self._log_operation_success("TRANSACAO", transaction_id, response.elapsed.total_seconds() * 1000)
                         
                         # Fazer confirmação
                         payload_confirm = self.json_handler.load_default("confirmacao")
@@ -157,6 +187,7 @@ class Transacao(BaseFinancialUser):
                         
                         # Salvar payload da confirmação
                         self._save_payload(payload_confirm, "confirmacao", "request")
+                        self._log_operation_start("CONFIRMACAO")
                         
                         with self.client.post(
                             "/capture-terminal/api/v1/transactions/confirm",
@@ -176,21 +207,28 @@ class Transacao(BaseFinancialUser):
                             if confirm_response.status_code == 200:
                                 if confirm_data.get("statusCode") == 200:
                                     confirm_response.success()
+                                    self._log_operation_success("CONFIRMACAO", transaction_id, confirm_response.elapsed.total_seconds() * 1000)
                                     logging.info(f"[Transação] Sucesso: {transaction_id}")
                                 else:
                                     confirm_response.failure(f"Confirmação falhou: {confirm_data}")
+                                    self._log_operation_error("CONFIRMACAO", f"API Error: {confirm_data}")
                             else:
                                 confirm_response.failure(f"HTTP {confirm_response.status_code}")
+                                self._log_operation_error("CONFIRMACAO", f"HTTP {confirm_response.status_code}")
                         
                         response.success()
                     else:
                         response.failure(f"API Error: {response_data}")
+                        self._log_operation_error("TRANSACAO", f"API Error: {response_data}")
                 else:
                     response.failure(f"HTTP {response.status_code}")
+                    self._log_operation_error("TRANSACAO", f"HTTP {response.status_code}")
                     
         except Exception as e:
             logging.error(f"[Transação] Erro: {e}")
+            self._log_operation_error("TRANSACAO", str(e))
         finally:
+            self._log_scenario_complete()
             logging.info(f"[Transação] Finalizando usuário {self.user_id}")
             self.stop()
 
@@ -214,6 +252,7 @@ class Desfazimento(BaseFinancialUser):
         
         self.task_executed = True
         logging.info(f"[Desfazimento] Iniciando execução única para {self.user_id}")
+        execution_logger.log_execution_start(self.user_id, "Desfazimento")
         
         try:
             # Fazer transação primeiro
@@ -223,6 +262,7 @@ class Desfazimento(BaseFinancialUser):
             
             # Salvar payload da transação
             self._save_payload(payload_alterado, "transacao", "request")
+            self._log_operation_start("TRANSACAO")
             
             response_trans = self.client.post(
                 "/capture-terminal/api/v1/transactions/",
@@ -242,6 +282,7 @@ class Desfazimento(BaseFinancialUser):
             if response_trans.status_code == 200:
                 if trans_data.get("statusCode") == 200:
                     transaction_id = trans_data["data"]["transactionId"]
+                    self._log_operation_success("TRANSACAO", transaction_id, response_trans.elapsed.total_seconds() * 1000)
                     
                     # Fazer desfazimento diretamente
                     payload_desfaz = self.json_handler.load_default("desfazimento")
@@ -251,6 +292,7 @@ class Desfazimento(BaseFinancialUser):
                     
                     # Salvar payload do desfazimento
                     self._save_payload(payload_desfaz, "desfazimento", "request")
+                    self._log_operation_start("DESFAZIMENTO")
                     
                     with self.client.post(
                         "/capture-terminal/api/v1/transactions/reversal",
@@ -270,15 +312,24 @@ class Desfazimento(BaseFinancialUser):
                         if desfaz_response.status_code == 200:
                             if desfaz_data.get("statusCode") == 200:
                                 desfaz_response.success()
+                                self._log_operation_success("DESFAZIMENTO", transaction_id, desfaz_response.elapsed.total_seconds() * 1000)
                                 logging.info(f"[Desfazimento] Sucesso: {transaction_id}")
                             else:
                                 desfaz_response.failure(f"Desfazimento falhou: {desfaz_data}")
+                                self._log_operation_error("DESFAZIMENTO", f"API Error: {desfaz_data}")
                         else:
                             desfaz_response.failure(f"HTTP {desfaz_response.status_code}")
+                            self._log_operation_error("DESFAZIMENTO", f"HTTP {desfaz_response.status_code}")
+                else:
+                    self._log_operation_error("TRANSACAO", f"API Error: {trans_data}")
+            else:
+                self._log_operation_error("TRANSACAO", f"HTTP {response_trans.status_code}")
                             
         except Exception as e:
             logging.error(f"[Desfazimento] Erro: {e}")
+            self._log_operation_error("DESFAZIMENTO", str(e))
         finally:
+            self._log_scenario_complete()
             logging.info(f"[Desfazimento] Finalizando usuário {self.user_id}")
             self.stop()
 
@@ -302,6 +353,7 @@ class Cancelamento(BaseFinancialUser):
         
         self.task_executed = True
         logging.info(f"[Cancelamento] Iniciando execução única para {self.user_id}")
+        execution_logger.log_execution_start(self.user_id, "Cancelamento")
         
         try:
             # Fazer transação primeiro
@@ -311,6 +363,7 @@ class Cancelamento(BaseFinancialUser):
             
             # Salvar payload da transação
             self._save_payload(payload_alterado, "transacao", "request")
+            self._log_operation_start("TRANSACAO")
             
             response_trans = self.client.post(
                 "/capture-terminal/api/v1/transactions/",
